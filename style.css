@@ -227,7 +227,7 @@ svg { flex-shrink: 0; }
   box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
 }
 /* cắt cận chú rể từ ảnh đôi */
-.crop-groom img { object-position: 0% 0%; transform: scale(2.3); transform-origin: 2% 0%; }
+.groom-ph img { object-position: 58% 35%; }
 
 /* ---------- Gia đình ---------- */
 .families { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 540px; margin: 0 auto; }
@@ -452,6 +452,14 @@ svg { flex-shrink: 0; }
 .wish q { display: block; font-size: 14.5px; line-height: 1.7; }
 .wish-by { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .avatar { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink); font-weight: 600; font-size: 11px; letter-spacing: 0; }
+/* Cuộn lời chúc liên tục khi có hơn 5 lời chúc */
+.wishes.marquee { max-height: none; overflow: hidden; padding: 0 4px;
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
+.wishes.marquee .wish { animation: none; opacity: 1; transform: none; }
+.wish-track { animation: wishScroll 30s linear infinite; will-change: transform; }
+.wishes.marquee:hover .wish-track, .wishes.marquee:active .wish-track { animation-play-state: paused; }
+@keyframes wishScroll { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--dist, 0px))); } }
 .wishes .empty { text-align: center; color: var(--muted); font-style: italic; font-size: 13.5px; padding: 10px 0; }
 
 /* ---------- Cảm ơn ---------- */

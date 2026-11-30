@@ -15,8 +15,8 @@ window.WEDDING_CONFIG = {
   // ---- HỘP QUÀ MỪNG ----
   // holder: tên chủ tài khoản (viết hoa không dấu), để "" nếu không muốn hiện
   gifts: {
-    bride: { title: "Cô dâu Ngọc Ánh", bank: "MB Bank", bankCode: "MB", account: "0399725203", holder: "" },
-    groom: { title: "Chú rể Đại Nghĩa", bank: "MB Bank", bankCode: "MB", account: "0815060682", holder: "" }
+    bride: { title: "Cô dâu Ngọc Ánh", bank: "MB Bank", bankCode: "MB", account: "0969723619", holder: "NGUYEN THI NGOC ANH" },
+    groom: { title: "Chú rể Đại Nghĩa", bank: "MB Bank", bankCode: "MB", account: "0915342677", holder: "TRAN DAI NGHIA" }
   },
 
   // ---- SỔ LƯU BÚT (Google Form) ----

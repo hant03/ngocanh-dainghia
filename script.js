@@ -126,11 +126,11 @@
     ["photo-01.jpg", "1QH4LpMWZ5tCVVBP3Dzh6aQhEn9xikwk8"],
     ["photo-02.jpg", "1S1MLnDk4vMfc9NWgtmCKIhEZPTafywKa"],
     ["photo-03.jpg", "132nxV5gUayqpVOKJiGdP5nEb_rF3K9KW"],
-    ["photo-04.jpg", "1k1tHlnwBwzr-E60_VCGsnv-zoeSjBIAp"],
+    ["album-1529.jpg", "1MVsERqv85dEn6HCnGvigG5D9luH0Eapn"],
     ["photo-05.jpg", "1xCHYi2tG7I9Kk5_yuFkzKC4QwC2OPdiX"],
-    ["photo-06.jpg", "1A23emeZHDewqefqWEEg5Mh9Aa11IW0PT"],
+    ["album-1505.jpg", "1sat3Sw9mXUW5zISozi77cj4ZV4Xn2B3L", "landscape"],
     ["photo-07.jpg", "1cCoLEyNhB1VIZTKbPaOfGdxP_uWwYgQA"],
-    ["photo-08.jpg", "1U4UYHTKA6lnBC1iQQfhcX3L1azZ-tn2f"],
+    ["album-1599.jpg", "1dAGhWn5X2qVCQgCx-TWsaQGh8M8jeUqC"],
     ["photo-09.jpg", "1ZvuUM2igMMeJUhuH4XKUbGREf6Ua1Mrw"],
     ["photo-10.jpg", "1-hA34uLGIJdmaFlawaYZCDx8GA9AvDIu", "landscape"]
   ];
@@ -226,9 +226,9 @@
      iPhone/iPad: mở file .ics → hiện hộp "Thêm tất cả" của ứng dụng Lịch.
      Android & máy tính: mở màn hình thêm sự kiện của Google Calendar. */
   const EVENTS = [
-    { uid: "an-hoi", title: "Lễ Ăn Hỏi Ngọc Ánh & Đại Nghĩa", start: "20261213T010000Z", end: "20261213T030000Z", loc: "Tư gia nhà gái, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
-    { uid: "tiec", title: "Tiệc cưới Ngọc Ánh & Đại Nghĩa", start: "20261213T100000Z", end: "20261213T130000Z", loc: "Tư gia nhà gái, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
-    { uid: "thanh-hon", title: "Lễ Thành Hôn Ngọc Ánh & Đại Nghĩa", start: "20261214T030000Z", end: "20261214T050000Z", loc: "Tư gia nhà trai, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" }
+    { uid: "tiec", title: "Tiệc cưới Ngọc Ánh & Đại Nghĩa", start: "20261213T030000Z", end: "20261213T060000Z", loc: "Tư gia nhà gái, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
+    { uid: "an-hoi", title: "Lễ Ăn Hỏi Ngọc Ánh & Đại Nghĩa", start: "20261213T073000Z", end: "20261213T093000Z", loc: "Tư gia nhà gái, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
+    { uid: "thanh-hon", title: "Lễ Thành Hôn Ngọc Ánh & Đại Nghĩa", start: "20261214T020000Z", end: "20261214T040000Z", loc: "Tư gia nhà trai, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" }
   ];
   function buildICS() {
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NgocAnh-DaiNghia//Wedding//VI", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
@@ -254,7 +254,7 @@
     const main = EVENTS[2];
     const p = new URLSearchParams({
       action: "TEMPLATE", text: main.title, dates: main.start + "/" + main.end,
-      details: "Lễ Ăn Hỏi 08:00 · Chủ Nhật 13/12/2026 (tư gia nhà gái)\nTiệc cưới 17:00 · Chủ Nhật 13/12/2026 (tư gia nhà gái)\nLễ Thành Hôn 10:00 · Thứ Hai 14/12/2026 (tư gia nhà trai)",
+      details: "Tiệc cưới 10:00 · Chủ Nhật 13/12/2026 (tư gia nhà gái)\nLễ Ăn Hỏi 14:30 · Chủ Nhật 13/12/2026 (tư gia nhà gái)\nLễ Thành Hôn 09:00 · Thứ Hai 14/12/2026 (tư gia nhà trai)",
       location: main.loc, ctz: "Asia/Ho_Chi_Minh"
     });
     window.open("https://calendar.google.com/calendar/render?" + p.toString(), "_blank", "noopener");
@@ -320,18 +320,44 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
+  /* Hiện tối đa 5 lời chúc; nhiều hơn thì cuộn chậm liên tục (rê chuột/chạm để dừng) */
+  const MAX_VISIBLE = 5;
+  function wishCard(w, i, hidden) {
+    return `
+      <article class="wish" style="animation-delay:${Math.min(i, 8) * 0.08}s"${hidden ? ' aria-hidden="true"' : ""}>
+        <q>${esc(w.message)}</q>
+        <div class="wish-by"><span class="avatar">${esc((w.name.trim()[0] || "?").toUpperCase())}</span>${esc(w.name)}</div>
+      </article>`;
+  }
   function renderWishes() {
     wishCount.textContent = wishes.length + " lời chúc";
+    wishesBox.classList.remove("marquee");
+    wishesBox.style.height = "";
     if (!wishes.length) {
       wishesBox.innerHTML = '<p class="empty">Hãy là người đầu tiên gửi lời chúc tới cô dâu chú rể nhé!</p>';
       return;
     }
-    wishesBox.innerHTML = wishes.map((w, i) => `
-      <article class="wish" style="animation-delay:${Math.min(i, 8) * 0.08}s">
-        <q>${esc(w.message)}</q>
-        <div class="wish-by"><span class="avatar">${esc((w.name.trim()[0] || "?").toUpperCase())}</span>${esc(w.name)}</div>
-      </article>`).join("");
+    if (wishes.length <= MAX_VISIBLE || reduceMotion) {
+      wishesBox.innerHTML = wishes.map((w, i) => wishCard(w, i)).join("");
+      return;
+    }
+    const a = wishes.map((w, i) => wishCard(w, i)).join("");
+    const b = wishes.map((w, i) => wishCard(w, i, true)).join("");
+    wishesBox.innerHTML = `<div class="wish-track">${a}${b}</div>`;
+    wishesBox.classList.add("marquee");
+    requestAnimationFrame(() => {
+      const track = wishesBox.firstElementChild;
+      const cards = [...track.children];
+      const visibleH = cards.slice(0, MAX_VISIBLE).reduce((s, c) => s + c.offsetHeight, 0);
+      wishesBox.style.height = visibleH + "px";
+      track.style.setProperty("--dist", track.scrollHeight / 2 + "px");
+      track.style.animationDuration = wishes.length * 4.5 + "s";   // ~4,5 giây mỗi lời chúc
+    });
   }
+  let rzTimer;
+  window.addEventListener("resize", () => { clearTimeout(rzTimer); rzTimer = setTimeout(() => { if (wishes.length > MAX_VISIBLE) renderWishes(); }, 300); });
+  // tự tải lại lời chúc mới mỗi 2 phút
+  setInterval(() => { if (CFG.wishesCsvUrl && !document.hidden) loadWishes(); }, 120000);
   function parseCSV(text) {
     const rows = []; let row = [], cell = "", q = false;
     for (let i = 0; i < text.length; i++) {
@@ -351,6 +377,7 @@
   }
   async function loadWishes() {
     if (!CFG.wishesCsvUrl) { renderWishes(); return; }
+    const before = JSON.stringify(wishes);
     try {
       const res = await fetch(CFG.wishesCsvUrl + (CFG.wishesCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now());
       const rows = parseCSV(await res.text()).slice(1);
@@ -359,7 +386,7 @@
         .map((r) => ({ name: (r[1] || "Khách mời").trim(), message: r[2].trim() }))
         .reverse();
     } catch (e) { console.warn("Không tải được lời chúc:", e); }
-    renderWishes();
+    if (JSON.stringify(wishes) !== before || !wishesBox.children.length) renderWishes();
   }
   loadWishes();
 
